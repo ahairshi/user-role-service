@@ -13,8 +13,9 @@
     <groupId>com.example</groupId>
     <artifactId>user-role-service</artifactId>
     <version>1.0.0</version>
+    <packaging>jar</packaging>
     <name>user-role-service</name>
-    <description>User Role Management Service with Redis Caching</description>
+    <description>User Role Management Service Module with Redis Caching</description>
     
     <properties>
         <java.version>17</java.version>
