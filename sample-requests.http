@@ -1,0 +1,64 @@
+# Sample API Requests for User Role Service
+# Use with HTTP client like IntelliJ IDEA, VS Code REST Client, or curl
+
+### Get user roles via POST
+POST http://localhost:8080/api/v1/user-roles/entitlements
+Content-Type: application/json
+
+{
+  "username": "john.doe",
+  "ibd": "TRADING",
+  "productCode": "EQUITIES"
+}
+
+### Get user roles via GET with query parameters
+GET http://localhost:8080/api/v1/user-roles/entitlements?username=jane.smith&ibd=RESEARCH&productCode=BONDS
+
+### Get user roles asynchronously
+POST http://localhost:8080/api/v1/user-roles/entitlements/async
+Content-Type: application/json
+
+{
+  "username": "bob.wilson",
+  "ibd": "SALES",
+  "productCode": "DERIVATIVES"
+}
+
+### Refresh user roles (force cache refresh)
+POST http://localhost:8080/api/v1/user-roles/entitlements/refresh
+Content-Type: application/json
+
+{
+  "username": "john.doe",
+  "ibd": "TRADING",
+  "productCode": "EQUITIES"
+}
+
+### Check if entitlements exist in cache
+POST http://localhost:8080/api/v1/user-roles/entitlements/exists
+Content-Type: application/json
+
+{
+  "username": "john.doe",
+  "ibd": "TRADING",
+  "productCode": "EQUITIES"
+}
+
+### Invalidate user roles cache
+DELETE http://localhost:8080/api/v1/user-roles/entitlements/cache
+Content-Type: application/json
+
+{
+  "username": "john.doe",
+  "ibd": "TRADING",
+  "productCode": "EQUITIES"
+}
+
+### Get cache statistics
+GET http://localhost:8080/api/v1/user-roles/cache/stats
+
+### Health check
+GET http://localhost:8080/actuator/health
+
+### Application metrics
+GET http://localhost:8080/actuator/metrics
